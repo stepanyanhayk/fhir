@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FHIR Data Query Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 FHIR Data Query Tool</h1>
+            <p>Query and explore FHIR resources from various servers</p>
+        </header>
+
+        <div class="server-config">
+            <h2>Server Configuration</h2>
+            <div class="form-group">
+                <label for="serverUrl">FHIR Server URL:</label>
+                <input type="url" id="serverUrl" value="https://hapi.fhir.org/baseR4" 
+                       placeholder="https://hapi.fhir.org/baseR4">
+            </div>
+            <div class="form-group">
+                <label for="apiKey">API Key (optional):</label>
+                <input type="password" id="apiKey" placeholder="Enter API key if required">
+            </div>
+        </div>
+
+        <div class="query-section">
+            <h2>Query FHIR Resources</h2>
+            <div class="query-controls">
+                <div class="form-group">
+                    <label for="resourceType">Resource Type:</label>
+                    <select id="resourceType">
+                        <option value="Patient">Patient</option>
+                        <option value="Observation">Observation</option>
+                        <option value="Condition">Condition</option>
+                        <option value="Medication">Medication</option>
+                        <option value="Encounter">Encounter</option>
+                        <option value="Practitioner">Practitioner</option>
+                        <option value="Organization">Organization</option>
+                        <option value="DiagnosticReport">DiagnosticReport</option>
+                        <option value="Procedure">Procedure</option>
+                        <option value="AllergyIntolerance">AllergyIntolerance</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resourceId">Resource ID (optional):</label>
+                    <input type="text" id="resourceId" placeholder="Enter specific resource ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="searchParams">Search Parameters:</label>
+                    <input type="text" id="searchParams" placeholder="e.g., name=John&birthdate=1990-01-01">
+                </div>
+
+                <div class="form-group">
+                    <label for="count">Count (max results):</label>
+                    <input type="number" id="count" value="10" min="1" max="100">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="searchBtn" class="btn btn-primary">🔍 Search Resources</button>
+                <button id="getByIdBtn" class="btn btn-secondary">📋 Get by ID</button>
+                <button id="clearBtn" class="btn btn-outline">🗑️ Clear Results</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2>Results</h2>
+            <div class="results-header">
+                <span id="resultCount">No results</span>
+                <div class="view-controls">
+                    <button id="jsonView" class="btn btn-small active">JSON</button>
+                    <button id="tableView" class="btn btn-small">Table</button>
+                </div>
+            </div>
+            <div id="results" class="results-container">
+                <div class="no-results">
+                    <p>Enter search criteria and click "Search Resources" to begin</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="error-section" id="errorSection" style="display: none;">
+            <h3>❌ Error</h3>
+            <div id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
